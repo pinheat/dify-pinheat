@@ -1,0 +1,24 @@
+identity:
+  name: get_scan
+  author: pinheat
+  label:
+    en_US: Get scan
+description:
+  human:
+    en_US: Read a PinHeat rank scan by its id. Free.
+  llm: >-
+    Reads a PinHeat Google Maps rank scan by its id: the rank at every grid point, the share of points in the top 3
+    and the competitors that win instead. Free.
+parameters:
+  - name: scan_id
+    type: string
+    required: true
+    label:
+      en_US: Scan id
+    human_description:
+      en_US: 16 hex characters, also the last part of a pinheat.com/s/ link.
+    llm_description: Scan id, 16 hex characters. It is also the last part of a pinheat.com/s/ link.
+    form: llm
+extra:
+  python:
+    source: tools/get_scan.py

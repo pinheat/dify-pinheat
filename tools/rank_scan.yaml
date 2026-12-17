@@ -1,0 +1,102 @@
+identity:
+  name: rank_scan
+  author: pinheat
+  label:
+    en_US: Rank scan
+description:
+  human:
+    en_US: Check where a business ranks on Google Maps for a search, from a grid of points around it. Costs one point per grid point.
+  llm: >-
+    Checks where a business ranks on Google Maps for a search, from a grid of points around it. Returns the rank at
+    every point, the share of points in the top 3, the competitors that win instead and a link to the report. Each
+    call costs the account points and takes 1 to 5 minutes, so call it once per business and search. If several
+    businesses match the name, nothing is spent: it returns the matches, and you call again with the cid of the
+    right one.
+parameters:
+  - name: business
+    type: string
+    required: true
+    label:
+      en_US: Business
+    human_description:
+      en_US: Business name and city, plus the street if it has several locations. For example Franklin Barbecue Austin.
+    llm_description: Business name and city, plus the street if the business has several locations.
+    form: llm
+  - name: keyword
+    type: string
+    required: true
+    label:
+      en_US: Keyword
+    human_description:
+      en_US: The search a customer types, for example pizza or emergency plumber.
+    llm_description: The search a customer types on Google Maps, for example "pizza" or "emergency plumber".
+    form: llm
+  - name: country
+    type: string
+    required: false
+    default: US
+    label:
+      en_US: Country
+    human_description:
+      en_US: Two-letter country code of the business, for example US or GB.
+    llm_description: Two-letter country code of the business, for example "US" or "GB".
+    form: llm
+  - name: cid
+    type: string
+    required: false
+    label:
+      en_US: Google Maps id
+    human_description:
+      en_US: The cid of the right business. Needed only when an earlier call answered with several matches.
+    llm_description: Google Maps id (cid) of the right business. Only set it when an earlier call answered with several matches.
+    form: llm
+  - name: grid
+    type: select
+    required: false
+    default: "5"
+    label:
+      en_US: Grid size
+    human_description:
+      en_US: Points per side. A scan costs grid x grid points.
+    options:
+      - value: "3"
+        label:
+          en_US: 3 x 3 (9 points)
+      - value: "5"
+        label:
+          en_US: 5 x 5 (25 points)
+      - value: "7"
+        label:
+          en_US: 7 x 7 (49 points)
+      - value: "9"
+        label:
+          en_US: 9 x 9 (81 points)
+    form: form
+  - name: spacing_km
+    type: select
+    required: false
+    default: "1"
+    label:
+      en_US: Spacing
+    human_description:
+      en_US: Distance between grid points.
+    options:
+      - value: "0.5"
+        label:
+          en_US: 0.5 km
+      - value: "1"
+        label:
+          en_US: 1 km
+      - value: "2"
+        label:
+          en_US: 2 km
+      - value: "3"
+        label:
+          en_US: 3 km
+      - value: "5"
+        label:
+          en_US: 5 km
+    form: form
+extra:
+  python:
+    source: tools/rank_scan.py

@@ -1,0 +1,28 @@
+identity:
+  author: pinheat
+  name: pinheat
+  label:
+    en_US: PinHeat
+  description:
+    en_US: Check where a business ranks on Google Maps from a grid of points around it, and see which competitors win instead.
+  icon: icon.png
+  tags:
+    - business
+    - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: PinHeat API key
+    placeholder:
+      en_US: ph_live_...
+    help:
+      en_US: Create a key on the API page of your PinHeat dashboard. Saving it reads your account and spends no points.
+    url: https://pinheat.com/dashboard/api
+tools:
+  - tools/rank_scan.yaml
+  - tools/get_scan.yaml
+extra:
+  python:
+    source: provider/pinheat.py
