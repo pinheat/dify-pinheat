@@ -1,4 +1,4 @@
-version: 0.1.0
+version: 0.1.1
 type: plugin
 author: pinheat
 name: pinheat
@@ -7,7 +7,7 @@ contact: support@pinheat.com
 label:
   en_US: PinHeat
 description:
-  en_US: Check where a business ranks on Google Maps from a grid of points around it, and see which competitors win instead.
+  en_US: "Google Maps rank tracker (geo-grid): see where a business ranks from a grid of points around it, and which competitors win instead. White-label reports, one-time packs, no subscription."
 icon: icon.png
 tags:
   - business
